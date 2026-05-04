@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Decor 4 Adore — Interior Design Studio, Patna</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --gold:#C9A84C;--gold-light:#F0D9A0;--dark:#1A1614;--charcoal:#2E2825;
+  --warm-white:#FAF7F2;--cream:#F2EDE4;--muted:#7a6e66;--light:#B8AC9E;
+  --serif:'Cormorant Garamond',Georgia,serif;--sans:'DM Sans',sans-serif;
+}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);background:var(--warm-white);color:var(--dark);overflow-x:hidden}
+nav{position:fixed;top:0;left:0;width:100%;z-index:999;padding:1.1rem 3rem;display:flex;align-items:center;justify-content:space-between;background:rgba(26,22,20,0.93);backdrop-filter:blur(14px);border-bottom:1px solid rgba(201,168,76,0.15)}
+.nav-logo{font-family:var(--serif);font-size:1.5rem;font-weight:600;color:var(--gold);letter-spacing:0.04em;text-decoration:none}
+.nav-logo span{font-style:italic;color:#fff;font-weight:300}
+.nav-links{display:flex;gap:2.2rem;list-style:none}
+.nav-links a{text-decoration:none;color:rgba(255,255,255,0.65);font-size:0.8rem;letter-spacing:0.12em;text-transform:uppercase;transition:color .25s}
+.nav-links a:hover{color:var(--gold)}
+.nav-cta{background:var(--gold);color:var(--dark);padding:.52rem 1.4rem;border-radius:2px;font-size:0.78rem;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;font-weight:500;transition:all .2s}
+.nav-cta:hover{background:var(--gold-light);transform:translateY(-1px)}
+
+.hero{min-height:100vh;position:relative;display:flex;align-items:center;overflow:hidden;background:var(--dark)}
+.hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;opacity:0.38}
+.hero-ov{position:absolute;inset:0;background:linear-gradient(105deg,rgba(26,22,20,.93) 42%,rgba(26,22,20,.35) 100%)}
+.hero-content{position:relative;z-index:2;max-width:700px;padding:8.5rem 3rem 4rem}
+.hero-tag{display:inline-block;font-size:.7rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);border:1px solid rgba(201,168,76,.38);padding:.32rem .9rem;border-radius:1px;margin-bottom:1.6rem;animation:fadeUp .8s ease both}
+.hero h1{font-family:var(--serif);font-size:clamp(2.8rem,5.5vw,4.8rem);font-weight:300;color:#fff;line-height:1.07;margin-bottom:1.3rem;animation:fadeUp .9s .1s ease both}
+.hero h1 em{font-style:italic;color:var(--gold)}
+.hero p{font-size:1.02rem;color:rgba(255,255,255,.62);line-height:1.78;max-width:480px;margin-bottom:2.4rem;animation:fadeUp 1s .2s ease both;font-weight:300}
+.hero-btns{display:flex;gap:1rem;flex-wrap:wrap;animation:fadeUp 1s .3s ease both}
+.btn-p{background:var(--gold);color:var(--dark);padding:.88rem 2.3rem;text-decoration:none;font-size:.83rem;letter-spacing:.1em;text-transform:uppercase;font-weight:500;border-radius:2px;transition:all .2s}
+.btn-p:hover{background:var(--gold-light);transform:translateY(-2px)}
+.btn-o{border:1px solid rgba(255,255,255,.32);color:#fff;padding:.88rem 2.3rem;text-decoration:none;font-size:.83rem;letter-spacing:.1em;text-transform:uppercase;font-weight:300;border-radius:2px;transition:all .2s}
+.btn-o:hover{border-color:var(--gold);color:var(--gold)}
+.stat-bar{position:absolute;bottom:0;left:0;width:100%;display:flex;background:rgba(201,168,76,.1);backdrop-filter:blur(8px);border-top:1px solid rgba(201,168,76,.18);z-index:3}
+.stat{flex:1;padding:1.3rem 1rem;text-align:center;border-right:1px solid rgba(201,168,76,.12)}
+.stat:last-child{border-right:none}
+.sn{font-family:var(--serif);font-size:2rem;font-weight:600;color:var(--gold);display:block;line-height:1}
+.sl{font-size:.68rem;text-transform:uppercase;letter-spacing:.14em;color:rgba(255,255,255,.5);margin-top:.3rem;display:block}
+
+section{padding:5.5rem 3rem}
+.stag{font-size:.7rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);display:block;margin-bottom:.9rem}
+.stitle{font-family:var(--serif);font-size:clamp(2rem,3.8vw,3rem);font-weight:300;line-height:1.12;color:var(--dark)}
+.stitle em{font-style:italic;color:var(--gold)}
+.div{width:55px;height:1px;background:var(--gold);margin:1.4rem 0;opacity:.6}
+
+.about{background:var(--cream);display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center}
+.about-imgs{position:relative;height:490px}
+.aimg1{position:absolute;top:0;left:0;width:72%;height:84%;object-fit:cover;border-radius:2px}
+.aimg2{position:absolute;bottom:0;right:0;width:50%;height:54%;object-fit:cover;border-radius:2px;border:6px solid var(--cream);box-shadow:0 10px 40px rgba(0,0,0,.18)}
+.about-text p{font-size:.97rem;line-height:1.85;color:#4a3e37;font-weight:300;margin-bottom:1.1rem}
+.chips{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin-top:1.8rem}
+.chip{background:#fff;border:1px solid rgba(201,168,76,.22);padding:.7rem 1rem;border-radius:2px;font-size:.8rem;color:var(--charcoal);display:flex;align-items:center;gap:.55rem}
+.chip::before{content:'';width:5px;height:5px;background:var(--gold);border-radius:50%;flex-shrink:0}
+
+.services{background:var(--warm-white)}
+.svc-hdr{text-align:center;max-width:560px;margin:0 auto 3.8rem}
+.svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5px;background:rgba(201,168,76,.12)}
+.svc-card{background:var(--warm-white);padding:2.3rem 1.8rem;transition:background .3s,transform .3s;position:relative;overflow:hidden;cursor:default}
+.svc-card::after{content:'';position:absolute;bottom:0;left:0;width:0;height:2px;background:var(--gold);transition:width .4s}
+.svc-card:hover{background:var(--dark);transform:translateY(-4px)}
+.svc-card:hover::after{width:100%}
+.svc-card:hover .sv-t,.svc-card:hover .sv-i{color:var(--gold)}
+.svc-card:hover .sv-d{color:rgba(255,255,255,.5)}
+.sv-i{font-size:1.8rem;margin-bottom:1rem;display:block;transition:color .3s}
+.sv-t{font-family:var(--serif);font-size:1.35rem;font-weight:400;color:var(--dark);margin-bottom:.6rem;transition:color .3s}
+.sv-d{font-size:.85rem;line-height:1.74;color:var(--muted);transition:color .3s}
+
+.gallery{background:var(--dark);padding:5.5rem 0}
+.g-hdr{text-align:center;padding:0 3rem;margin-bottom:3rem}
+.g-hdr .stitle{color:#fff}
+.grd{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:0 4px}
+.gi{overflow:hidden;position:relative;cursor:pointer;height:285px}
+.gi img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease,filter .4s;display:block}
+.gi:hover img{transform:scale(1.07);filter:brightness(1.08)}
+.gov{position:absolute;inset:0;background:rgba(26,22,20,0);display:flex;align-items:flex-end;padding:1.4rem;transition:background .35s}
+.gi:hover .gov{background:rgba(26,22,20,.55)}
+.glbl{font-family:var(--serif);font-size:1rem;color:#fff;opacity:0;transform:translateY(8px);transition:all .3s}
+.gi:hover .glbl{opacity:1;transform:translateY(0)}
+
+.process{background:var(--cream)}
+.proc-inner{display:grid;grid-template-columns:1fr 1.6fr;gap:5rem;align-items:start}
+.steps{display:flex;flex-direction:column}
+.step{padding:1.7rem 0;border-bottom:1px solid rgba(201,168,76,.2);display:flex;gap:1.4rem;align-items:flex-start}
+.st-n{font-family:var(--serif);font-size:2.8rem;font-weight:300;color:rgba(201,168,76,.22);line-height:1;min-width:50px}
+.step h3{font-family:var(--serif);font-size:1.18rem;font-weight:400;color:var(--dark);margin-bottom:.35rem}
+.step p{font-size:.85rem;line-height:1.72;color:var(--muted)}
+
+.reviews{background:var(--warm-white)}
+.rev-hdr{text-align:center;max-width:500px;margin:0 auto 3.2rem}
+.rbadge{display:inline-flex;align-items:center;gap:.55rem;background:var(--gold);color:var(--dark);padding:.45rem 1.1rem;border-radius:2px;font-weight:500;font-size:.88rem;margin-bottom:1.1rem}
+.rev-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem}
+.rv{background:#fff;border:1px solid rgba(201,168,76,.16);border-radius:2px;padding:1.8rem;position:relative;transition:box-shadow .3s,transform .3s}
+.rv:hover{box-shadow:0 12px 40px rgba(201,168,76,.1);transform:translateY(-3px)}
+.rv::before{content:'\201C';font-family:var(--serif);font-size:4rem;color:var(--gold);opacity:.18;position:absolute;top:.8rem;right:1.3rem;line-height:1}
+.stars{color:var(--gold);font-size:.82rem;letter-spacing:.08em;margin-bottom:.9rem}
+.rv-txt{font-size:.88rem;line-height:1.8;color:#4a3e37;margin-bottom:1.1rem;font-weight:300}
+.rv-auth{display:flex;align-items:center;gap:.75rem}
+.rv-av{width:36px;height:36px;background:var(--cream);border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:1rem;color:var(--gold);font-weight:600;flex-shrink:0}
+.rv-name{font-size:.85rem;font-weight:500;color:var(--dark)}
+.rv-meta{font-size:.72rem;color:var(--muted);margin-top:.12rem}
+
+.spec{background:var(--dark);color:#fff}
+.spec-inner{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center}
+.spec-wrap{position:relative;height:520px;border-radius:2px;overflow:hidden}
+.spec-wrap img{width:100%;height:100%;object-fit:cover;opacity:.82}
+.spec-bdg{position:absolute;bottom:2rem;left:2rem;background:var(--gold);color:var(--dark);padding:.9rem 1.4rem;font-family:var(--serif);font-size:1.05rem}
+.spec-list{list-style:none;display:flex;flex-direction:column}
+.sp-item{padding:1.1rem 0;border-bottom:1px solid rgba(255,255,255,.07);display:flex;justify-content:space-between;align-items:center;transition:padding-left .25s;cursor:default}
+.sp-item:hover{padding-left:.5rem}
+.sp-item span:first-child{font-family:var(--serif);font-size:1.1rem;font-weight:300}
+.sp-arr{color:var(--gold);opacity:0;transition:opacity .2s,transform .2s;transform:translateX(-6px)}
+.sp-item:hover .sp-arr{opacity:1;transform:translateX(0)}
+
+.cta-s{background:var(--cream);text-align:center;padding:6.5rem 3rem}
+.cta-s p{font-size:.97rem;color:var(--muted);max-width:460px;margin:0 auto 2.3rem;line-height:1.82;font-weight:300}
+.cta-row{display:flex;gap:.75rem;max-width:460px;margin:0 auto;flex-wrap:wrap;justify-content:center}
+.cta-row input{flex:1;min-width:180px;padding:.85rem 1.1rem;border:1px solid rgba(201,168,76,.3);background:#fff;border-radius:2px;font-family:var(--sans);font-size:.88rem;color:var(--dark);outline:none;transition:border-color .2s}
+.cta-row input:focus{border-color:var(--gold)}
+.cta-row button{background:var(--gold);border:none;color:var(--dark);padding:.85rem 1.6rem;font-family:var(--sans);font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;font-weight:500;border-radius:2px;cursor:pointer;transition:background .2s}
+.cta-row button:hover{background:var(--gold-light)}
+
+.contact{background:var(--dark);color:#fff}
+.cont-inner{display:grid;grid-template-columns:1fr 1fr;gap:5rem}
+.cont-info-p{font-size:.97rem;line-height:1.82;color:rgba(255,255,255,.52);font-weight:300;margin-top:1rem;margin-bottom:1.8rem}
+.cont-dets{display:flex;flex-direction:column;gap:1.1rem;margin-top:1.8rem}
+.ci{display:flex;gap:.9rem;align-items:flex-start}
+.ci-ico{width:36px;height:36px;background:rgba(201,168,76,.1);border:1px solid rgba(201,168,76,.22);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.95rem;flex-shrink:0}
+.ci-txt{font-size:.88rem;color:rgba(255,255,255,.68);line-height:1.6}
+.ci-lbl{font-size:.68rem;text-transform:uppercase;letter-spacing:.12em;color:var(--gold);display:block;margin-bottom:.18rem}
+.f-wrap{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:2px;padding:2.3rem}
+.fg{margin-bottom:1.2rem}
+.fg label{display:block;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.42);margin-bottom:.45rem}
+.fg input,.fg textarea,.fg select{width:100%;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:2px;padding:.76rem 1rem;color:#fff;font-family:var(--sans);font-size:.88rem;outline:none;transition:border-color .2s}
+.fg input:focus,.fg textarea:focus,.fg select:focus{border-color:rgba(201,168,76,.5)}
+.fg textarea{resize:vertical;min-height:95px}
+.fg select option{background:var(--dark)}
+.fsub{width:100%;background:var(--gold);border:none;color:var(--dark);padding:.95rem;font-family:var(--sans);font-size:.82rem;letter-spacing:.12em;text-transform:uppercase;font-weight:500;border-radius:2px;cursor:pointer;transition:background .2s;margin-top:.4rem}
+.fsub:hover{background:var(--gold-light)}
+
+footer{background:#0F0D0C;color:rgba(255,255,255,.4);padding:2.2rem 3rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;border-top:1px solid rgba(255,255,255,.05)}
+.fl{font-family:var(--serif);font-size:1.15rem;color:var(--gold)}
+.fc{font-size:.76rem}
+.fs{display:flex;gap:1rem}
+.fs a{color:rgba(255,255,255,.32);font-size:.76rem;text-decoration:none;letter-spacing:.1em;text-transform:uppercase;transition:color .2s}
+.fs a:hover{color:var(--gold)}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+.reveal.visible{opacity:1;transform:none}
+::-webkit-scrollbar{width:4px}::-webkit-scrollbar-track{background:var(--dark)}::-webkit-scrollbar-thumb{background:var(--gold)}
+
+@media(max-width:900px){
+  .about,.spec-inner,.cont-inner,.proc-inner{grid-template-columns:1fr}
+  .svc-grid,.rev-grid{grid-template-columns:1fr}
+  .grd{grid-template-columns:1fr 1fr}
+  nav{padding:1rem 1.5rem}
+  section{padding:4rem 1.5rem}
+  .gallery{padding:4rem 0}
+  .g-hdr{padding:0 1.5rem}
+  .hero-content{padding:7rem 1.5rem 3rem}
+  .stat-bar{flex-wrap:wrap}
+  footer{flex-direction:column;text-align:center}
+  .nav-links{display:none}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" href="#">Decor <span>4</span> Adore</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Free Consultation</a>
+</nav>
+
+<section class="hero">
+  <img class="hero-bg"
+    src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?w=1800&auto=format&fit=crop&q=85"
+    alt="Luxury interior design"/>
+  <div class="hero-ov"></div>
+  <div class="hero-content">
+    <span class="hero-tag">Interior Design Studio · Patna, Bihar</span>
+    <h1>We Turn <em>Imagination</em><br>Into Your Reality</h1>
+    <p>Patna's most trusted interior design studio — crafting spaces that breathe life, beauty and purpose into your home and workplace since 2018.</p>
+    <div class="hero-btns">
+      <a href="#gallery" class="btn-p">View Our Work</a>
+      <a href="#contact" class="btn-o">Book Consultation</a>
+    </div>
+  </div>
+  <div class="stat-bar">
+    <div class="stat"><span class="sn">200+</span><span class="sl">Projects Completed</span></div>
+    <div class="stat"><span class="sn">4.5★</span><span class="sl">Customer Rating</span></div>
+    <div class="stat"><span class="sn">7+</span><span class="sl">Years in Business</span></div>
+    <div class="stat"><span class="sn">100%</span><span class="sl">Client Satisfaction</span></div>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="about-imgs reveal">
+    <img class="aimg1"
+      src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=900&auto=format&fit=crop&q=85"
+      alt="Modern interior by Decor 4 Adore"/>
+    <img class="aimg2"
+      src="https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=600&auto=format&fit=crop&q=85"
+      alt="Designer bedroom"/>
+  </div>
+  <div class="about-text reveal">
+    <span class="stag">About Us</span>
+    <h2 class="stitle">We Make Your Life <em>Worth Living</em></h2>
+    <div class="div"></div>
+    <p>Founded in 2018 and led by <strong>Er. &amp; ID. Neha Verma</strong>, Decor 4 Adore is Patna's premier interior design studio — where every project starts with your story and ends with a space you'll fall in love with every single day.</p>
+    <p>From 2BHK renovations to full office fitouts, we combine technical expertise with an eye for beauty that transforms ordinary spaces into extraordinary homes across Bihar.</p>
+    <div class="chips">
+      <div class="chip">Space Planning &amp; 3D Views</div>
+      <div class="chip">False Ceiling Design</div>
+      <div class="chip">Modular Kitchens</div>
+      <div class="chip">Vaastu Compliant</div>
+      <div class="chip">Renovation Experts</div>
+      <div class="chip">Wall Finishes &amp; Flooring</div>
+    </div>
+  </div>
+</section>
+
+<section class="services" id="services">
+  <div class="svc-hdr reveal">
+    <span class="stag">What We Do</span>
+    <h2 class="stitle">Complete Design <em>Solutions</em></h2>
+    <div class="div" style="margin:1.4rem auto"></div>
+    <p style="color:var(--muted);line-height:1.8;font-size:.93rem">From concept to completion — we handle every detail so you don't have to.</p>
+  </div>
+  <div class="svc-grid">
+    <div class="svc-card reveal"><span class="sv-i">🏠</span><h3 class="sv-t">Residential Interior</h3><p class="sv-d">Complete home transformations — living rooms, bedrooms, kitchens and bathrooms designed around your family's lifestyle.</p></div>
+    <div class="svc-card reveal"><span class="sv-i">🏢</span><h3 class="sv-t">Commercial &amp; Office</h3><p class="sv-d">Inspiring workspaces that boost productivity. Offices, showrooms, retail stores — crafted to make a lasting impression.</p></div>
+    <div class="svc-card reveal"><span class="sv-i">📐</span><h3 class="sv-t">2D &amp; 3D Planning</h3><p class="sv-d">Visualise your space before a single brick is moved. Detailed floor plans and photorealistic 3D renders for total confidence.</p></div>
+    <div class="svc-card reveal"><span class="sv-i">🍳</span><h3 class="sv-t">Modular Kitchens</h3><p class="sv-d">Smart, functional, beautiful kitchens that make cooking a joy. Custom layouts, premium finishes, and ergonomic storage.</p></div>
+    <div class="svc-card reveal"><span class="sv-i">🎨</span><h3 class="sv-t">Renovation &amp; Makeover</h3><p class="sv-d">Breathing new life into old spaces. Wall finishes, false ceilings, flooring, painting — complete renovation at honest prices.</p></div>
+    <div class="svc-card reveal"><span class="sv-i">✦</span><h3 class="sv-t">Vaastu Consultation</h3><p class="sv-d">Harmonising modern aesthetics with Vaastu principles for spaces that feel not just beautiful — but deeply right.</p></div>
+  </div>
+</section>
+
+<section class="gallery" id="gallery">
+  <div class="g-hdr reveal">
+    <span class="stag" style="color:var(--gold)">Our Portfolio</span>
+    <h2 class="stitle">Spaces We've <em>Transformed</em></h2>
+  </div>
+  <div class="grd">
+    <div class="gi">
+      <img src="https://images.unsplash.com/photo-1600566752355-35792bedcfea?w=800&auto=format&fit=crop&q=85" alt="Luxury living room interior design"/>
+      <div class="gov"><span class="glbl">Luxury Living Room</span></div>
+    </div>
+    <div class="gi">
+      <img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=800&auto=format&fit=crop&q=85" alt="Modular kitchen design"/>
+      <div class="gov"><span class="glbl">Modular Kitchen</span></div>
+    </div>
+    <div class="gi">
+      <img src="https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=800&auto=format&fit=crop&q=85" alt="Master bedroom interior"/>
+      <div class="gov"><span class="glbl">Master Bedroom</span></div>
+    </div>
+    <div class="gi">
+      <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=800&auto=format&fit=crop&q=85" alt="Corporate office interior"/>
+      <div class="gov"><span class="glbl">Corporate Office</span></div>
+    </div>
+    <div class="gi">
+      <img src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?w=800&auto=format&fit=crop&q=85" alt="Contemporary home design"/>
+      <div class="gov"><span class="glbl">Contemporary Home</span></div>
+    </div>
+    <div class="gi">
+      <img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=800&auto=format&fit=crop&q=85" alt="Living and dining room"/>
+      <div class="gov"><span class="glbl">Living &amp; Dining</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="process" id="process">
+  <div class="proc-inner">
+    <div class="reveal">
+      <span class="stag">How We Work</span>
+      <h2 class="stitle">Our <em>Design</em> Process</h2>
+      <div class="div"></div>
+      <p style="font-size:.93rem;color:var(--muted);line-height:1.82;margin-top:.9rem">We make the entire design journey smooth, transparent and enjoyable — from first sketch to final reveal.</p>
+      <img src="https://images.unsplash.com/photo-1604014237800-1c9102c219da?w=600&auto=format&fit=crop&q=85"
+        style="width:100%;height:220px;object-fit:cover;border-radius:2px;margin-top:2rem;border:4px solid #e8e0d4"
+        alt="Interior design consultation process"/>
+    </div>
+    <div class="steps reveal">
+      <div class="step"><span class="st-n">01</span><div><h3>Free Consultation</h3><p>We meet, listen and understand your vision, lifestyle and budget. No obligations — just genuine conversation about your dream space.</p></div></div>
+      <div class="step"><span class="st-n">02</span><div><h3>Concept &amp; 3D Design</h3><p>Our designers craft detailed floor plans and photorealistic 3D renders so you see exactly what your space will look like before work begins.</p></div></div>
+      <div class="step"><span class="st-n">03</span><div><h3>Transparent Quotation</h3><p>A clear, itemised quote with no hidden costs. We're known for being cost-efficient and reasonably priced without compromising quality.</p></div></div>
+      <div class="step"><span class="st-n">04</span><div><h3>Execution &amp; Delivery</h3><p>Our skilled team handles everything with professionalism, keeping you involved at every step until the perfect final reveal.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="reviews" id="reviews">
+  <div class="rev-hdr reveal">
+    <div class="rbadge">★ 4.5 &nbsp;·&nbsp; 206 Reviews on JustDial</div>
+    <h2 class="stitle">What Our <em>Clients</em> Say</h2>
+  </div>
+  <div class="rev-grid">
+    <div class="rv reveal"><div class="stars">★★★★★</div><p class="rv-txt">I recently used Decor 4 Adore for renovations and was thoroughly impressed. Cost-efficient, reasonably priced, flexible appointments. The team was professional and the quality of work was excellent. Highly recommend!</p><div class="rv-auth"><div class="rv-av">R</div><div><div class="rv-name">Rahul Sharma</div><div class="rv-meta">Verified Client · JustDial</div></div></div></div>
+    <div class="rv reveal"><div class="stars">★★★★★</div><p class="rv-txt">They responded quickly and were flexible with scheduling. The quotation was easily understandable and pricing was very reasonable. An excellent experience from start to finish!</p><div class="rv-auth"><div class="rv-av">P</div><div><div class="rv-name">Priya Singh</div><div class="rv-meta">Verified Client · JustDial</div></div></div></div>
+    <div class="rv reveal"><div class="stars">★★★★★</div><p class="rv-txt">Quick service, cost efficient, clear quotes. They responded speedily and appointments were flexible. Decor 4 Adore is the best interior studio in Patna!</p><div class="rv-auth"><div class="rv-av">B</div><div><div class="rv-name">Blushberry Studio</div><div class="rv-meta">Verified Client · JustDial</div></div></div></div>
+    <div class="rv reveal"><div class="stars">★★★★★</div><p class="rv-txt">Amazing team! They turned our 3BHK into a stunning reality. The 3D designs matched perfectly with the final result. Truly innovative professionals — one of Patna's absolute best.</p><div class="rv-auth"><div class="rv-av">A</div><div><div class="rv-name">Amit Kumar</div><div class="rv-meta">Verified Client · Google</div></div></div></div>
+    <div class="rv reveal"><div class="stars">★★★★★</div><p class="rv-txt">High quality materials, skilful implementation, prompt responses. They kept us involved in all decisions. Our office looks absolutely stunning. Exceeded every expectation.</p><div class="rv-auth"><div class="rv-av">S</div><div><div class="rv-name">Saurabh Mishra</div><div class="rv-meta">Verified Client · Google</div></div></div></div>
+    <div class="rv reveal"><div class="stars">★★★★★</div><p class="rv-txt">Got my modular kitchen and living room done. The attention to detail is remarkable. Neha ma'am has a brilliant eye for design. Delivered on time and within budget. Couldn't be happier!</p><div class="rv-auth"><div class="rv-av">N</div><div><div class="rv-name">Neelam Verma</div><div class="rv-meta">Verified Client · JustDial</div></div></div></div>
+  </div>
+</section>
+
+<section class="spec">
+  <div class="spec-inner">
+    <div class="spec-wrap reveal">
+      <img src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?w=800&auto=format&fit=crop&q=85" alt="Interior design expertise Patna"/>
+      <div class="spec-bdg">Est. 2018 · Patna, Bihar</div>
+    </div>
+    <div class="reveal">
+      <span class="stag">Our Expertise</span>
+      <h2 class="stitle" style="color:#fff">Design That <em>Defines</em> You</h2>
+      <div class="div"></div>
+      <p style="font-size:.97rem;line-height:1.82;color:rgba(255,255,255,.55);font-weight:300;margin-bottom:1.8rem">With a growing portfolio of beautiful homes and offices across Patna and Bihar, we combine technical mastery with creative vision to deliver spaces that are as functional as they are stunning.</p>
+      <ul class="spec-list">
+        <li class="sp-item"><span>Space Planning &amp; Floor Plans</span><span class="sp-arr">→</span></li>
+        <li class="sp-item"><span>2BHK &amp; 3BHK Complete Interiors</span><span class="sp-arr">→</span></li>
+        <li class="sp-item"><span>False Ceiling &amp; Lighting Design</span><span class="sp-arr">→</span></li>
+        <li class="sp-item"><span>Elevation &amp; Exterior Design</span><span class="sp-arr">→</span></li>
+        <li class="sp-item"><span>Modular Kitchen &amp; Wardrobe</span><span class="sp-arr">→</span></li>
+        <li class="sp-item"><span>Wall Panelling &amp; Painting</span><span class="sp-arr">→</span></li>
+        <li class="sp-item"><span>Office &amp; Commercial Design</span><span class="sp-arr">→</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="cta-s reveal">
+  <span class="stag" style="text-align:center;display:block">Ready to Transform Your Space?</span>
+  <h2 class="stitle" style="text-align:center;max-width:560px;margin:0 auto .8rem">Let's Create Something <em>Beautiful</em> Together</h2>
+  <div class="div" style="margin:1.4rem auto"></div>
+  <p>Drop your number and we'll call you back to schedule a free consultation — no pressure, just great design ideas.</p>
+  <div class="cta-row">
+    <input id="cb-name" type="text" placeholder="Your Name"/>
+    <input id="cb-phone" type="tel" placeholder="Phone Number"/>
+    <button id="cb-btn" type="button">Request Callback</button>
+  </div>
+  <p id="cb-msg" style="margin-top:1rem;font-size:.88rem;display:none;"></p>
+</section>
+
+<section class="contact" id="contact">
+  <div class="cont-inner">
+    <div>
+      <span class="stag">Get In Touch</span>
+      <h2 class="stitle" style="color:#fff">Visit Our <em>Studio</em></h2>
+      <div class="div"></div>
+      <p class="cont-info-p">Our design studio in the heart of Patna is open for walk-in consultations. Come meet the team, explore material samples, and let's start planning your dream space.</p>
+      <div class="cont-dets">
+        <div class="ci"><div class="ci-ico">📍</div><div class="ci-txt"><span class="ci-lbl">Address</span>LB/15, Dumrao Palace, Dak Bunglow Chowraha, Fraser Road, Patna – 800001, Bihar</div></div>
+        <div class="ci"><div class="ci-ico">📞</div><div class="ci-txt"><span class="ci-lbl">Phone / WhatsApp</span>+91 75418 22342</div></div>
+        <div class="ci"><div class="ci-ico">✉️</div><div class="ci-txt"><span class="ci-lbl">Email</span>liveinfantasy342@gmail.com</div></div>
+        <div class="ci"><div class="ci-ico">🕐</div><div class="ci-txt"><span class="ci-lbl">Studio Hours</span>Monday – Saturday: 10:00 AM – 7:00 PM</div></div>
+        <div class="ci"><div class="ci-ico">🌐</div><div class="ci-txt"><span class="ci-lbl">Online</span>decor4adore.com &nbsp;·&nbsp; @decor4adore</div></div>
+      </div>
+    </div>
+    <div class="f-wrap reveal">
+      <h3 style="font-family:var(--serif);font-size:1.45rem;font-weight:300;color:#fff;margin-bottom:1.4rem">Book a <em style="color:var(--gold);font-style:italic">Free</em> Consultation</h3>
+      <div class="fg"><label>Full Name</label><input id="eq-name" type="text" placeholder="Your full name"/></div>
+      <div class="fg"><label>Phone Number</label><input id="eq-phone" type="tel" placeholder="+91 XXXXX XXXXX"/></div>
+      <div class="fg"><label>Email Address</label><input id="eq-email" type="email" placeholder="your@email.com"/></div>
+      <div class="fg"><label>Project Type</label>
+        <select id="eq-project"><option>Residential – 2BHK / 3BHK</option><option>Modular Kitchen</option><option>Office / Commercial</option><option>Renovation / Makeover</option><option>Other</option></select>
+      </div>
+      <div class="fg"><label>Tell us about your project</label><textarea id="eq-message" placeholder="Brief description of your space and requirements…"></textarea></div>
+      <button class="fsub" id="eq-btn" type="button">Send Enquiry →</button>
+      <p id="eq-msg" style="margin-top:1rem;font-size:.88rem;display:none;"></p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span class="fl">Decor 4 Adore</span>
+  <span class="fc">© 2025 Decor 4 Adore · Interior Design Studio, Patna, Bihar</span>
+  <div class="fs">
+    <a href="https://instagram.com/decor4adore" target="_blank">Instagram</a>
+    <a href="https://facebook.com/decor4adore" target="_blank">Facebook</a>
+    <a href="https://wa.me/917541822342" target="_blank">WhatsApp</a>
+  </div>
+</footer>
+
+<script>
+// ── Scroll reveal ────────────────────────────────────────────────────────
+const reveals = document.querySelectorAll('.reveal');
+const io = new IntersectionObserver(entries => {
+  entries.forEach((e,i) => {
+    if(e.isIntersecting){
+      e.target.style.transitionDelay = (i%4)*0.08+'s';
+      e.target.classList.add('visible');
+      io.unobserve(e.target);
+    }
+  });
+},{threshold:0.1});
+reveals.forEach(r=>io.observe(r));
+
+// ── Config ───────────────────────────────────────────────────────────────
+// Change this to your deployed backend URL when you go live
+// e.g. 'https://api.decor4adore.com'  or  'https://your-server.com'
+const API_BASE = 'http://localhost:3000';
+
+// ── Helper: show feedback message ────────────────────────────────────────
+function showMsg(el, text, isError) {
+  el.textContent = text;
+  el.style.display = 'block';
+  el.style.color = isError ? '#e05c5c' : '#4caf7d';
+  el.style.fontWeight = '400';
+}
+
+// ── Helper: POST JSON ─────────────────────────────────────────────────────
+async function postJSON(endpoint, data) {
+  const res = await fetch(API_BASE + endpoint, {
+    method : 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body   : JSON.stringify(data),
+  });
+  return res.json();
+}
+
+// ── Callback form (CTA strip) ────────────────────────────────────────────
+document.getElementById('cb-btn').addEventListener('click', async () => {
+  const name  = document.getElementById('cb-name').value.trim();
+  const phone = document.getElementById('cb-phone').value.trim();
+  const msg   = document.getElementById('cb-msg');
+  const btn   = document.getElementById('cb-btn');
+
+  if (!name)  { showMsg(msg, 'Please enter your name.', true);         return; }
+  if (!phone) { showMsg(msg, 'Please enter your phone number.', true); return; }
+
+  btn.textContent = 'Sending…';
+  btn.disabled    = true;
+
+  try {
+    const data = await postJSON('/api/callback', { name, phone });
+    if (data.ok) {
+      showMsg(msg, '✓ ' + data.message, false);
+      document.getElementById('cb-name').value  = '';
+      document.getElementById('cb-phone').value = '';
+    } else {
+      const errText = data.errors ? data.errors.map(e=>e.msg).join(' ') : (data.message || 'Something went wrong.');
+      showMsg(msg, errText, true);
+    }
+  } catch {
+    showMsg(msg, 'Network error. Please try again.', true);
+  } finally {
+    btn.textContent = 'Request Callback';
+    btn.disabled    = false;
+  }
+});
+
+// ── Enquiry form (contact section) ───────────────────────────────────────
+document.getElementById('eq-btn').addEventListener('click', async () => {
+  const name        = document.getElementById('eq-name').value.trim();
+  const phone       = document.getElementById('eq-phone').value.trim();
+  const email       = document.getElementById('eq-email').value.trim();
+  const projectType = document.getElementById('eq-project').value;
+  const message     = document.getElementById('eq-message').value.trim();
+  const msg         = document.getElementById('eq-msg');
+  const btn         = document.getElementById('eq-btn');
+
+  if (!name)  { showMsg(msg, 'Please enter your full name.', true);    return; }
+  if (!phone) { showMsg(msg, 'Please enter your phone number.', true); return; }
+
+  btn.textContent = 'Sending…';
+  btn.disabled    = true;
+
+  try {
+    const data = await postJSON('/api/enquiry', { name, phone, email, projectType, message });
+    if (data.ok) {
+      showMsg(msg, '✓ ' + data.message, false);
+      document.getElementById('eq-name').value    = '';
+      document.getElementById('eq-phone').value   = '';
+      document.getElementById('eq-email').value   = '';
+      document.getElementById('eq-message').value = '';
+    } else {
+      const errText = data.errors ? data.errors.map(e=>e.msg).join(' ') : (data.message || 'Something went wrong.');
+      showMsg(msg, errText, true);
+    }
+  } catch {
+    showMsg(msg, 'Network error. Please try again.', true);
+  } finally {
+    btn.textContent = 'Send Enquiry →';
+    btn.disabled    = false;
+  }
+});
+</script>
+</body>
+</html>
